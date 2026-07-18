@@ -1,0 +1,93 @@
+import axios from 'axios';
+
+const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+
+const api = axios.create({
+  baseURL: TMDB_BASE_URL,
+});
+
+export const getApiKey = () => {
+  return import.meta.env.VITE_TMDB_API_KEY || localStorage.getItem('cineverse_tmdb_key') || '';
+};
+
+export const setApiKey = (key) => {
+  if (key) {
+    localStorage.setItem('cineverse_tmdb_key', key.trim());
+  } else {
+    localStorage.removeItem('cineverse_tmdb_key');
+  }
+};
+
+export const hasValidApiKey = () => {
+  return getApiKey().trim().length > 0;
+};
+
+api.interceptors.request.use((config) => {
+  const apiKey = getApiKey();
+
+  if (apiKey) {
+    if (apiKey.length > 50) {
+      config.headers.Authorization = `Bearer ${apiKey}`;
+    } else {
+      config.params = {
+        ...config.params,
+        api_key: apiKey,
+      };
+    }
+  }
+
+  return config;
+});
+
+export const fetchTrendingMovies = async () => {
+  const response = await api.get('/trending/movie/day');
+  return response.data.results;
+};
+
+export const fetchPopularMovies = async () => {
+  const response = await api.get('/movie/popular');
+  return response.data.results;
+};
+
+export const fetchTopRatedMovies = async () => {
+  const response = await api.get('/movie/top_rated');
+  return response.data.results;
+};
+
+export const fetchUpcomingMovies = async () => {
+  const response = await api.get('/movie/upcoming');
+  return response.data.results;
+};
+
+export const searchMovies = async (query) => {
+  const response = await api.get('/search/movie', {
+    params: { query },
+  });
+
+  return response.data.results;
+};
+
+export const fetchMovieDetails = async (movieId) => {
+  const response = await api.get(`/movie/${movieId}`);
+  return response.data;
+};
+
+export const fetchMovieCredits = async (movieId) => {
+  const response = await api.get(`/movie/${movieId}/credits`);
+  return response.data;
+};
+
+export const fetchMovieVideos = async (movieId) => {
+  const response = await api.get(`/movie/${movieId}/videos`);
+  return response.data;
+};
+
+export const fetchMovieRecommendations = async (movieId) => {
+  const response = await api.get(`/movie/${movieId}/recommendations`);
+  return response.data.results;
+};
+
+export const getImageUrl = (path, size = 'w500') => {
+  if (!path) return '';
+  return `https://image.tmdb.org/t/p/${size}${path}`;
+};
