@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Film, AlertTriangle } from 'lucide-react';
-import { searchMovies } from '../services/api';
+import { searchMovies, hasValidApiKey } from '../services/api';
 import MovieCard from './MovieCard';
 import Loader from './Loader';
 
@@ -12,6 +12,12 @@ export default function SearchResults({ searchQuery }) {
   useEffect(() => {
     if (!searchQuery.trim()) {
       setResults([]);
+      return;
+    }
+
+    if (!hasValidApiKey()) {
+      setResults([]);
+      setError('TMDB API key is missing. Click "Setup API Key" in the top bar to add your key.');
       return;
     }
 

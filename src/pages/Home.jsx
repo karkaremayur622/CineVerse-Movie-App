@@ -25,7 +25,7 @@ export default function Home() {
   const [topRated, setTopRated] = useState([]);
   const [upcoming, setUpcoming] = useState([]);
   const [heroMovie, setHeroMovie] = useState(null);
-  const [dashLoading, setDashLoading] = useState(true);
+  const [dashLoading, setDashLoading] = useState(hasValidApiKey());
   const [dashError, setDashError] = useState('');
 
   // Local key configuration input state
@@ -88,9 +88,9 @@ export default function Home() {
               <Film className="w-10 h-10 text-rose-500" />
             </div>
             
-            <h2 className="font-heading font-extrabold text-2xl text-white mb-2">Welcome to CineVerse</h2>
+            <h2 className="font-heading font-extrabold text-2xl text-white mb-2">TMDB API Key Required</h2>
             <p className="text-gray-400 text-sm mb-8">
-              CineVerse displays dynamic movie listings using the official TMDB database. To start exploring, please enter your API key or bearer token.
+              The TMDB API key is missing. Add your TMDB API key or bearer token below, or click the <span className="text-rose-400 font-semibold">Setup API Key</span> button in the top bar to load movies.
             </p>
 
             <form onSubmit={handleKeySetup} className="w-full text-left space-y-4">

@@ -6,20 +6,34 @@ const api = axios.create({
   baseURL: TMDB_BASE_URL,
 });
 
+const readStoredApiKey = () => {
+  try {
+    return localStorage.getItem('cineverse_tmdb_key') || '';
+  } catch {
+    return '';
+  }
+};
+
 export const getApiKey = () => {
-  return import.meta.env.VITE_TMDB_API_KEY || localStorage.getItem('cineverse_tmdb_key') || '';
+  const envKey = import.meta.env.VITE_TMDB_API_KEY || '';
+  return String(envKey || readStoredApiKey()).trim();
 };
 
 export const setApiKey = (key) => {
-  if (key) {
-    localStorage.setItem('cineverse_tmdb_key', key.trim());
-  } else {
-    localStorage.removeItem('cineverse_tmdb_key');
+  const trimmed = String(key || '').trim();
+  try {
+    if (trimmed) {
+      localStorage.setItem('cineverse_tmdb_key', trimmed);
+    } else {
+      localStorage.removeItem('cineverse_tmdb_key');
+    }
+  } catch (e) {
+    console.error('Failed to save API key to localStorage:', e);
   }
 };
 
 export const hasValidApiKey = () => {
-  return getApiKey().trim().length > 0;
+  return getApiKey().length > 0;
 };
 
 api.interceptors.request.use((config) => {

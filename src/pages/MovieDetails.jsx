@@ -7,6 +7,7 @@ import {
   fetchMovieVideos,
   fetchMovieRecommendations,
   getImageUrl,
+  hasValidApiKey,
 } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import Loader from '../components/Loader';
@@ -32,6 +33,12 @@ export default function MovieDetails() {
   useEffect(() => {
     // If user is searching, don't fetch movie details, they are viewing search results
     if (searchQuery) return;
+
+    if (!hasValidApiKey()) {
+      setLoading(false);
+      setError('TMDB API key is missing. Click "Setup API Key" in the top bar to add your key.');
+      return;
+    }
 
     const loadDetails = async () => {
       setLoading(true);

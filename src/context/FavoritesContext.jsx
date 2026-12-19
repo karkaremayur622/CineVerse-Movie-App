@@ -14,7 +14,11 @@ export const FavoritesProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem('cineverse_favorites', JSON.stringify(favorites));
+    try {
+      localStorage.setItem('cineverse_favorites', JSON.stringify(favorites));
+    } catch (e) {
+      console.error('Failed to save favorites to localStorage:', e);
+    }
   }, [favorites]);
 
   const addToFavorites = (movie) => {

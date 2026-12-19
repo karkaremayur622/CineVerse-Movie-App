@@ -24,7 +24,9 @@ export default function Navbar() {
 
   const handleSave = (e) => {
     e.preventDefault();
-    setApiKey(keyInput);
+    const trimmed = keyInput.trim();
+    if (!trimmed) return;
+    setApiKey(trimmed);
     setIsValid(hasValidApiKey());
     setIsModalOpen(false);
     window.location.reload();
